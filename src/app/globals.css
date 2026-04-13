@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  /* Default Theme (Normal Vision) */
+  :root {
+    --background: 180 60% 96%;
+    --foreground: 224 71.4% 4.1%;
+    --card: 180 60% 96%;
+    --card-foreground: 224 71.4% 4.1%;
+    --popover: 180 60% 96%;
+    --popover-foreground: 224 71.4% 4.1%;
+    --primary: 180 100% 25.1%;
+    --primary-foreground: 180 100% 98%;
+    --secondary: 220 14.3% 95.9%;
+    --secondary-foreground: 220 8.9% 10%;
+    --muted: 220 14.3% 95.9%;
+    --muted-foreground: 220 8.9% 45.1%;
+    --accent: 25 69% 47%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 180 100% 25.1%;
+    --chart-1: 180 80% 40%;
+    --chart-2: 25 80% 55%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 200 10% 10%;
+    --foreground: 210 20% 98%;
+    --card: 200 10% 10%;
+    --card-foreground: 210 20% 98%;
+    --popover: 200 10% 10%;
+    --popover-foreground: 210 20% 98%;
+    --primary: 180 100% 30%;
+    --primary-foreground: 180 100% 98%;
+    --secondary: 215 27.9% 16.9%;
+    --secondary-foreground: 210 20% 98%;
+    --muted: 215 27.9% 16.9%;
+    --muted-foreground: 217.9 10.6% 64.9%;
+    --accent: 25 69% 52%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 27.9% 16.9%;
+    --input: 215 27.9% 16.9%;
+    --ring: 180 100% 35%;
+    --chart-1: 180 70% 45%;
+    --chart-2: 25 70% 60%;
+    --chart-3: 197 37% 34%;
+    --chart-4: 43 74% 71%;
+    --chart-5: 27 87% 72%;
+  }
+
+  /* Red-Green Blind Theme (Deuteranopia/Protanopia) */
+  html[data-color-theme="rg-blind"] {
+    --primary: 217 91% 60%; /* Blue */
+    --primary-foreground: 0 0% 100%;
+    --accent: 38 92% 50%; /* Orange */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 48 96% 53%; /* Yellow */
+    --destructive-foreground: 224 71.4% 4.1%;
+    --chart-1: 217 91% 60%; /* Blue */
+    --chart-2: 38 92% 50%; /* Orange */
+    --chart-3: 270 50% 55%; /* Purple */
+    --chart-4: 210 30% 70%; /* Light Blue */
+    --chart-5: 25 30% 60%; /* Brownish Orange */
+    --ring: 217 91% 60%;
+  }
+  html[data-color-theme="rg-blind"].dark {
+    --primary: 217 91% 55%;
+    --accent: 38 92% 55%;
+    --destructive: 48 96% 58%;
+    --chart-1: 217 81% 65%;
+    --chart-2: 38 82% 60%;
+    --chart-3: 270 50% 65%;
+    --chart-4: 210 30% 75%;
+    --chart-5: 25 30% 65%;
+    --ring: 217 91% 55%;
+  }
+  
+  /* Blue-Yellow Blind Theme (Tritanopia) */
+  html[data-color-theme="by-blind"] {
+    --primary: 0 84% 60%; /* Red */
+    --primary-foreground: 0 0% 100%;
+    --accent: 346 84% 60%; /* Pink */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 180 80% 40%; /* Teal */
+    --destructive-foreground: 0 0% 100%;
+    --chart-1: 0 84% 60%; /* Red */
+    --chart-2: 120 60% 45%; /* Dark Green */
+    --chart-3: 346 84% 70%; /* Light Pink */
+    --chart-4: 180 80% 40%; /* Teal */
+    --chart-5: 200 5% 50%; /* Gray */
+    --ring: 0 84% 60%;
+  }
+  html[data-color-theme="by-blind"].dark {
+     --primary: 0 84% 55%;
+    --accent: 346 84% 55%;
+    --destructive: 180 80% 45%;
+    --chart-1: 0 74% 65%;
+    --chart-2: 120 50% 55%;
+    --chart-3: 346 74% 75%;
+    --chart-4: 180 70% 50%;
+    --chart-5: 200 5% 60%;
+    --ring: 0 84% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* Hide arrows from number inputs */
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
